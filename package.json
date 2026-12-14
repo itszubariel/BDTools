@@ -5,7 +5,6 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "dev": "npx nodemon server.js",
     "build:browser": "tsc -p tsconfig.json || true",
     "build:functions": "tsc -p api/tsconfig.json || true",
     "build": "npm run build:browser"
