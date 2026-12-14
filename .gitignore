@@ -6,3 +6,5 @@ archived/
 .env
 .DS_Store
 tools/html/dropped
+.vercel
+.env*
