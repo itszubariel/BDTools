@@ -3,7 +3,10 @@
   <head>
     <script>
       (function () {
-        const isDark = localStorage.getItem("darkMode") === "enabled";
+        const saved = localStorage.getItem("darkMode");
+        const isDark = saved
+          ? saved === "enabled"
+          : localStorage.getItem("theme") !== "light";
         document.documentElement.classList.toggle("dark", isDark);
         document.documentElement.classList.toggle("light", !isDark);
       })();
@@ -19,7 +22,7 @@
     />
     <meta
       property="og:image"
-      content="https://bdtools.xyz/images/bdtools_logo.png"
+      content="https://bdtools.xyz/images/bdtools_christmas.png"
     />
     <meta property="og:url" content="https://bdtools.xyz" />
     <meta property="og:type" content="website" />
@@ -28,17 +31,19 @@
     <meta name="author" content="Zubariel" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" href="https://bdtools.xyz/images/bdtools_logo.png" />
+    <link rel="icon" href="https://bdtools.xyz/images/bdtools_christmas.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/tools/css/indenter.css" />
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <script src="/assets/theme.js" defer></script>
   </head>
 
   <body>
     <div id="ldr">
-      <img src="https://bdtools.xyz/images/bdtools_logo.png" alt="" />
+      <img src="https://bdtools.xyz/images/bdtools_christmas.png" alt="" />
       <p id="ldrtxt">Loading</p>
     </div>
     <div id="toasts"></div>
@@ -46,7 +51,7 @@
     <nav>
       <a href="/" class="nav-logo"
         ><img
-          src="https://bdtools.xyz/images/bdtools_logo.png"
+          src="https://bdtools.xyz/images/bdtools_christmas.png"
           onerror="this.style.display = 'none'"
           alt=""
         /><span>BDTools</span></a
