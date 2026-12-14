@@ -26,7 +26,7 @@ function toggleTheme() {
   const h = document.documentElement;
   const t = document.getElementById("tog");
   const dark = h.classList.toggle("dark");
-  h.classList.toggle("light", !dark); // ← add this line
+  h.classList.toggle("light", !dark);
   localStorage.setItem("darkMode", dark ? "enabled" : "disabled");
   t.classList.toggle("on", dark);
 }
