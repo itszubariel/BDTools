@@ -11,7 +11,7 @@
     />
     <meta
       property="og:image"
-      content="https://bdtools.xyz/images/bdtools_logo.png"
+      content="https://bdtools.xyz/images/bdtools_christmas.png"
     />
     <meta property="og:url" content="https://bdtools.xyz" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <meta name="author" content="Zubariel" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" href="https://bdtools.xyz/images/bdtools_logo.png" />
+    <link rel="icon" href="https://bdtools.xyz/images/bdtools_christmas.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap"
@@ -270,6 +270,8 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <script src="/assets/theme.js" defer></script>
   </head>
 
   <body class="bg-[#080a10] text-gray-100 min-h-screen flex flex-col">
@@ -286,7 +288,7 @@
       >
         <a href="/" class="flex items-center gap-2.5 group flex-shrink-0">
           <img
-            src="/images/bdtools_logo.png"
+            src="/images/bdtools_christmas.png"
             alt="BDTools"
             class="w-7 h-7 rounded-lg"
             onerror="this.style.display = 'none'"
@@ -294,7 +296,9 @@
           <span class="font-bold tracking-tight t1">BDTools</span>
         </a>
         <div class="flex items-center gap-3">
-          <span class="text-xs text-gray-500 hidden sm:block select-none"
+          <span
+            id="themeLabel"
+            class="text-xs text-gray-500 hidden sm:block select-none"
             >Dark Mode</span
           >
           <div id="themeToggle" class="tog-track on" onclick="toggleTheme()">
