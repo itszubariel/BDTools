@@ -11,7 +11,7 @@
     />
     <meta
       property="og:image"
-      content="https://bdtools.xyz/images/bdtools_logo.png"
+      content="https://bdtools.xyz/images/bdtools_christmas.png"
     />
     <meta property="og:url" content="https://bdtools.xyz" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <meta name="author" content="Zubariel" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" href="https://bdtools.xyz/images/bdtools_logo.png" />
+    <link rel="icon" href="https://bdtools.xyz/images/bdtools_christmas.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap"
@@ -40,6 +40,8 @@
       };
     </script>
     <link rel="stylesheet" href="/docs/shared.css" />
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <script src="/assets/theme.js" defer></script>
   </head>
 
   <body class="bg-[#080a10] text-gray-100 min-h-screen flex flex-col">
@@ -53,7 +55,7 @@
       >
         <a href="/" class="flex items-center gap-2.5 group flex-shrink-0">
           <img
-            src="/images/bdtools_logo.png"
+            src="/images/bdtools_christmas.png"
             alt="BDTools"
             class="w-7 h-7 rounded-lg"
             onerror="this.style.display = 'none'"
@@ -100,104 +102,70 @@
         </div>
       </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-        <!-- Getting an API Key -->
-        <section
-          class="dark-surface bg-[#0f1117] border border-[#1e2130] rounded-2xl p-6 fu scroll-fade"
-        >
-          <div class="flex items-center gap-3 mb-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-[#5865F2]/10 border border-[#5865F2]/20 flex items-center justify-center flex-shrink-0"
-            >
-              <svg
-                class="w-5 h-5 text-[#5865F2]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-white dark-text">
-              Get Your API Key
-            </h2>
-          </div>
-          <ol
-            class="text-sm text-gray-400 dark-text-3 space-y-2 mb-4 list-decimal list-inside"
+      <!-- Getting an API Key -->
+      <section class="bdt-block fu">
+        <div>
+          <p class="bdt-label">// step one</p>
+          <h2>Get Your API Key</h2>
+          <a
+            class="bdt-cta"
+            href="https://api.bdtools.xyz/login"
+            target="_blank"
           >
+            <span>api.bdtools.xyz</span><em>↗</em>
+          </a>
+        </div>
+        <div>
+          <ol class="bdt-steps">
             <li>
-              Visit
-              <a
-                href="https://api.bdtools.xyz/login"
-                class="text-[#818cf8] hover:text-[#a5b4fc] underline transition-colors font-medium"
-                target="_blank"
-                >api.bdtools.xyz</a
+              <b>Visit</b>
+              <span
+                ><a href="https://api.bdtools.xyz/login" target="_blank"
+                  >api.bdtools.xyz</a
+                ></span
               >
             </li>
-            <li>Sign in with your Discord account</li>
-            <li>Copy your personal API key from the dashboard</li>
+            <li><b>Sign in</b> <span>with your Discord account</span></li>
+            <li>
+              <b>Copy</b> <span>your personal API key from the dashboard</span>
+            </li>
           </ol>
-          <div class="code-block mb-4">
+          <div class="code-block">
             <pre><span class="cmt">// Using your API key in BDFD</span>
 <span class="fn">$httpAddHeader</span><span class="kw">[</span><span class="str">Authorization</span><span class="kw">;</span><span class="str">Bearer YOUR_API_KEY</span><span class="kw">]</span></pre>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Authentication -->
-        <section
-          id="auth"
-          class="dark-surface bg-[#0f1117] border border-[#1e2130] rounded-2xl p-6 fu scroll-fade"
-        >
-          <div class="flex items-center gap-3 mb-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-[#5865F2]/10 border border-[#5865F2]/20 flex items-center justify-center flex-shrink-0"
-            >
-              <svg
-                class="w-5 h-5 text-[#5865F2]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
-                />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-white dark-text">
-              Authentication
-            </h2>
-          </div>
-          <p class="text-gray-400 dark-text-3 text-sm leading-relaxed mb-4">
+      <!-- Authentication -->
+      <section id="auth" class="bdt-block fu">
+        <div>
+          <p class="bdt-label">// step two</p>
+          <h2>Authentication</h2>
+          <p>
             Guild List endpoints require authentication via JWT Bearer token.
-            Include your API key in the
-            <code
-              class="font-mono text-[#818cf8] bg-[#5865F2]/10 px-1 py-0.5 rounded"
-              >Authorization</code
-            >
-            header.
+            Include your API key in the <code>Authorization</code> header.
           </p>
-          <div class="code-block mb-4">
-            <pre><span class="cmt">// Authorization header format</span>
-<span class="key">Authorization</span><span class="kw">:</span> <span class="str">Bearer YOUR_API_KEY_HERE</span></pre>
+        </div>
+        <div>
+          <div class="bdt-header-line">
+            <span>Authorization:</span> Bearer <mark>YOUR_API_KEY_HERE</mark>
           </div>
-          <p class="text-xs text-gray-500 dark-text-3">
-            <strong class="text-gray-400">Note:</strong> Only
-            <code class="text-xs">/submit-server</code>,
-            <code class="text-xs">/get-servers</code>,
-            <code class="text-xs">/bdscript-checker</code>, and
-            <code class="text-xs">/ticket-transcript</code>
-            require authentication. All other endpoints are public.
-          </p>
-        </section>
-      </div>
+          <div class="bdt-access">
+            <div>
+              <h3>Needs your key</h3>
+              <code>/submit-server</code>
+              <code>/get-servers</code>
+              <code>/bdscript-checker</code>
+              <code>/ticket-transcript</code>
+            </div>
+            <div>
+              <h3>Public</h3>
+              <p>All other endpoints are public.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Quick Navigation Cards -->
       <section class="fu mb-8 scroll-fade">
@@ -532,9 +500,7 @@
       </section>
 
       <!-- Data Freshness Note -->
-      <section
-        class="dark-surface bg-[#0f1117] border border-[#1e2130] rounded-2xl p-6 fu scroll-fade"
-      >
+      <section class="bdt-fresh fu">
         <h2 class="text-lg font-bold text-white dark-text mb-4">
           Data Freshness
         </h2>
@@ -638,7 +604,7 @@
       >
         <div class="flex items-center gap-2.5">
           <img
-            src="/images/bdtools_logo.png"
+            src="/images/bdtools_christmas.png"
             alt="BDTools"
             class="w-6 h-6 rounded opacity-60"
             onerror="this.style.display = 'none'"
