@@ -60,23 +60,16 @@ const baseItems = [
 let allFns = [];
 async function loadFunctions() {
     try {
-        const res = await fetch("https://api.bdtools.xyz/bdfd-functions");
+        const res = await fetch("/function-tag-list");
         if (!res.ok)
             throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        allFns = data
-            .map((fn) => {
-                const tag = fn.tag || "";
-                return tag.includes("[") ? tag.split("[")[0] + "[]" : tag;
-            })
-            .filter(Boolean)
-            .sort();
+        allFns = data.filter(Boolean).sort();
         console.log(`[highlighter] ✅ Loaded ${allFns.length} functions from BDFD API`);
     }
     catch (err) {
         console.error("[highlighter] ❌ Failed to load functions from BDFD API:", err.message);
         toast("Could not load function list — using cached fallback", "e");
-        // fallback to a small set so the tool still works
         allFns = [
             "$nomention",
             "$catch",
