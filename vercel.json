@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "routes": [
     { "handle": "filesystem" },
+    { "src": "/function-tag-list", "dest": "https://botdesignerdiscord.com/public/api/function_tag_list" },
     { "src": "/escaper", "dest": "/tools/html/escaper.html" },
     { "src": "/indenter", "dest": "/tools/html/indenter.html" },
     { "src": "/highlighter", "dest": "/tools/html/highlighter.html" },
