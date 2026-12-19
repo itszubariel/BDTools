@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("darkMode");
+      const isDark = saved
+        ? saved === "enabled"
+        : localStorage.getItem("theme") !== "light";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.documentElement.classList.toggle("light", !isDark);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BDTools | Canvas Builder</title>
+  <meta property="og:title" content="BDTools | Canvas Builder" />
+  <meta property="og:description"
+    content="Visual canvas builder for Bot Designer for Discord. Design images and export BDScript code." />
+  <meta property="og:image" content="https://bdtools.xyz/images/bdtools_christmas.png" />
+  <meta property="og:url" content="https://bdtools.xyz/canvas-builder" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BDTools" />
+  <meta name="theme-color" content="#673ab7" />
+  <meta name="author" content="Zubariel" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Visual canvas builder for Bot Designer for Discord. Design images and export BDScript code." />
+    <link rel="canonical" href="https://bdtools.xyz/canvas-builder" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Orbitron:wght@600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/tools/css/canvas-builder.css" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <script src="/assets/theme.js" defer></script>
+</head>
+
+<body>
+  <div id="ldr">
+    <img src="https://bdtools.xyz/images/bdtools_christmas.png" alt="" />
+    <p id="ldrtxt">Loading</p>
+  </div>
+  <div id="toasts"></div>
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="https://bdtools.xyz/images/bdtools_christmas.png" onerror="this.style.display = 'none'" alt="" />
+      <span>BDTools</span>
+    </a>
+    <div class="spacer"></div>
+    <div class="tog" onclick="toggleTheme()">
+      <span class="tog-lbl">Dark</span>
+      <div class="tog-track on" id="tog">
+        <div class="tog-thumb"></div>
+      </div>
+    </div>
+  </nav>
+  <div class="lowerNav border-b border-[#1e2130]">
+    <div class="max-w-[1080px] mx-auto px-6 py-10 fu">
+      <div class="flex items-start gap-4">
+        <div
+          class="w-11 h-11 flex-shrink-0 rounded-xl bg-[#5865F2]/10 border border-[#5865F2]/20 flex items-center justify-center">
+          <svg class="w-5 h-5 text-[#5865F2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="dark-text text-2xl font-black text-white tracking-tight">
+            Canvas Builder
+          </h1>
+          <p class="text-gray-400 text-sm mt-1">
+            Design BDFD canvas pictures visually with boxes, text, avatars, images and progress bars, drag them into
+            place, then copy your BDFD code.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="tag">Typescript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div class="layout">
+      <div>
+        <div class="callout fu fd1 scroll-fade">
+          <strong>How it works:</strong> Set up the <strong>Canvas</strong>
+          first, then add <strong>Layers</strong> and drag them around the
+          preview. Layers are drawn from top to bottom of the list, so later
+          ones cover earlier ones. Drag a layer by its handle to reorder it.
+          Canvas functions need <strong>BDScript 2</strong>.
+        </div>
+        <p style="
+              font-size: 0.7rem;
+              color: var(--text3);
+              margin-bottom: 0.75rem;
+              margin-top: -0.5rem;
+            ">
+          <svg style="
+                display: inline;
+                vertical-align: -0.1em;
+                margin-right: 0.25rem;
+              " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+            <polyline points="17 21 17 13 7 13 7 21" />
+            <polyline points="7 3 7 8 15 8" />
+          </svg>
+          Your work is auto-saved locally.
+        </p>
+        <div class="card fu fd2">
+          <div class="card-hdr">
+            <span class="card-hdr-title">Canvas</span>
+          </div>
+          <div class="card-body">
+            <div id="canvas-fields" class="fields"></div>
+          </div>
+        </div>
+        <div class="action-bar fu fd1" id="add-bar">
+          <button class="btn btn-ghost" id="clear-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
+            </svg>
+            Clear All
+          </button>
+          <button class="btn btn-ghost" id="example-btn">Load Example</button>
+          <div style="flex: 1"></div>
+        </div>
+        <div id="components-root"></div>
+        <ul class="warnings" id="warnings"></ul>
+        <div class="card fu fd2">
+          <div class="card-hdr">
+            <span class="card-hdr-title">Measure Text</span>
+          </div>
+          <div class="card-body">
+            <div class="g3">
+              <label class="field"><span class="slabel">Text</span><input class="finput" id="measure-text"
+                  value="Level 12" /></label>
+              <label class="field"><span class="slabel">Size</span><input class="finput" id="measure-size"
+                  value="32" /></label>
+              <label class="field"><span class="slabel">Font</span><select class="finput" id="measure-font">
+                  <option value="">regular</option>
+                  <option>bold</option>
+                  <option>orbitron</option>
+                </select></label>
+            </div>
+            <p class="hint" id="measure-result"></p>
+            <textarea id="measure-code" class="out-area short" readonly></textarea>
+          </div>
+        </div>
+        <div class="card fu fd2">
+          <div class="card-hdr">
+            <span class="card-hdr-title">Output</span>
+          </div>
+          <div class="card-body">
+            <button class="btn btn-primary btn-full" id="generate-btn" style="margin-bottom: 0.75rem">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              Generate Canvas Code
+            </button>
+            <textarea id="output-text" class="out-area" readonly
+              placeholder="Your BDFD canvas code will appear here…"></textarea>
+            <div style="
+                  display: flex;
+                  justify-content: flex-end;
+                  flex-wrap: wrap;
+                  gap: 0.5rem;
+                  margin-top: 0.5rem;
+                ">
+              <button class="btn btn-ghost" id="save-preset">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                Save Preset
+              </button>
+              <button class="btn btn-ghost" id="load-preset">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 002-2v-4M17 8l-5-5-5 5M12 3v12" />
+                </svg>
+                Load Preset
+              </button>
+              <button class="btn btn-ghost" id="copy-output">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                Copy Output
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-panel fu fd2">
+        <div class="card">
+          <div class="card-hdr">
+            <span class="card-hdr-title">Live Preview</span>
+          </div>
+          <div class="card-body">
+            <div class="preview-wrap">
+              <div class="preview-msg">
+                <img class="preview-avatar" src="https://scrobbler.netlify.app/assets/images/scrobbler_logo.png"
+                  onerror="this.style.display = 'none'" alt="" style="border-radius: 50%" />
+                <div class="preview-content">
+                  <div class="preview-meta">
+                    <span class="preview-name">scrobbler</span>
+                    <span class="preview-badge">BOT</span>
+                    <span class="preview-time">Today at 12:00 PM</span>
+                  </div>
+                  <div class="stage">
+                    <canvas id="preview"></canvas>
+                    <canvas id="handles" aria-label="Canvas preview, drag to move layers"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="hint">
+              Drag layers to move them. The preview is a close estimate,
+              especially for text.
+            </p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 0.875rem">
+          <div class="card-hdr">
+            <span class="card-hdr-title">Syntax Reference</span>
+          </div>
+          <div class="card-body" style="overflow-x: auto">
+            <table class="param-table">
+              <tr>
+                <th>Function</th>
+                <th>Parameters</th>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasCreate.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasCreate</a>
+                </td>
+                <td>id;width;height;color?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasRect.html" target="_blank"
+                    rel="noopener" style="color: var(--accent); text-decoration: none">$canvasRect</a></td>
+                <td>id;x;y;width;height;color;radius?;opacity?;border?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasCircle.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasCircle</a>
+                </td>
+                <td>id;x;y;radius;color;opacity?;border?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasGradient.html"
+                    target="_blank" rel="noopener"
+                    style="color: var(--accent); text-decoration: none">$canvasGradient</a></td>
+                <td>id;x;y;width;height;from;to;direction?;radius?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasLine.html" target="_blank"
+                    rel="noopener" style="color: var(--accent); text-decoration: none">$canvasLine</a></td>
+                <td>id;x1;y1;x2;y2;color;width?;opacity?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasProgressBar.html"
+                    target="_blank" rel="noopener"
+                    style="color: var(--accent); text-decoration: none">$canvasProgressBar</a></td>
+                <td>id;x;y;width;height;percent;color;background?;radius?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasText.html" target="_blank"
+                    rel="noopener" style="color: var(--accent); text-decoration: none">$canvasText</a></td>
+                <td>id;text;x;y;size;color?;align?;maxWidth?;font?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasWrapText.html"
+                    target="_blank" rel="noopener"
+                    style="color: var(--accent); text-decoration: none">$canvasWrapText</a></td>
+                <td>id;text;x;y;width;size;color?;align?;maxLines?;font?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasMeasureText.html"
+                    target="_blank" rel="noopener"
+                    style="color: var(--accent); text-decoration: none">$canvasMeasureText</a></td>
+                <td>text;size;font?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasImage.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasImage</a>
+                </td>
+                <td>id;url;x;y;width;height;radius?;fit?;opacity?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasAvatar.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasAvatar</a>
+                </td>
+                <td>id;userID;x;y;size;shape?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasEmoji.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasEmoji</a>
+                </td>
+                <td>id;emoji;x;y;size</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasBlur.html" target="_blank"
+                    rel="noopener" style="color: var(--accent); text-decoration: none">$canvasBlur</a></td>
+                <td>id;amount?</td>
+              </tr>
+              <tr>
+                <td><a href="https://reddragonstoe.github.io/bdfd-wiki-preview/bdscript/canvasAttach.html"
+                    target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none">$canvasAttach</a>
+                </td>
+                <td>id;fileName?</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="preset-modal">
+    <div class="modal" style="width: 500px; max-width: 90%">
+      <button class="modal-close" id="close-preset-modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <h3>Manage Presets</h3>
+      <div id="preset-list" style="max-height: 50vh; overflow-y: auto; scrollbar-width: thin"></div>
+      <p id="no-presets" style="
+            font-size: 0.8rem;
+            color: var(--text3);
+            text-align: center;
+            padding: 2rem 0;
+            display: none;
+          ">
+        No presets saved yet.
+      </p>
+    </div>
+  </div>
+
+  <div class="overlay" id="save-preset-modal">
+    <div class="modal" style="width: 380px">
+      <button class="modal-close" id="close-save-preset-modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <h3>Save Preset</h3>
+      <div style="margin-bottom: 1rem">
+        <span style="
+              font-size: 0.6875rem;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.07em;
+              color: var(--text3);
+              display: block;
+              margin-bottom: 0.5rem;
+            ">Preset Name</span>
+        <input type="text" id="preset-name-input" class="finput" placeholder="Enter preset name..."
+          style="width: 100%" />
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+        <button class="btn btn-ghost" id="cancel-save-preset">Cancel</button>
+        <button class="btn btn-primary" id="confirm-save-preset">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 BDTools — not affiliated with BDFD directly.</p>
+    <div class="foot-links">
+      <a href="/tos">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a>
+    </div>
+  </footer>
+  <script src="/dist/tools/ts/canvas-builder.js"></script>
+</body>
+
+</html>

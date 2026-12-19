@@ -13,6 +13,7 @@
 | [Embed Builder](https://bdtools.xyz/embed-builder) | Visually build Discord embeds with buttons, select menus, and modals. Outputs ready-to-use embed code. |
 | [Send Embed Builder](https://bdtools.xyz/send-embed-builder) | Build `$sendEmbedMessage[]` blocks with a live preview. |
 | [CompV2 Builder](https://bdtools.xyz/container-builder) | Build Discord Component V2 layouts visually and generate your BDFD code. |
+| [Canvas Builder](https://bdtools.xyz/canvas-builder) | Design BDFD canvas pictures visually and generate your BDFD code. |
 | [Code Highlighter](https://bdtools.xyz/highlighter) | Custom syntax highlighting for BDFD scripts. Supports 300+ functions with per-function color and style controls. |
 | [Code Indenter](https://bdtools.xyz/indenter) | Auto-format and indent messy BDFD scripts for readability. |
 | [Character Escaper](https://bdtools.xyz/escaper) | Escape BDFD special characters: `$`, `;`, `\`, `]`. |

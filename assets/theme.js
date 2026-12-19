@@ -112,6 +112,7 @@
     "embed-builder",
     "send-embed-builder",
     "container-builder",
+    "canvas-builder",
     "highlighter",
     "indenter",
     "escaper",
@@ -221,6 +222,8 @@
       "$botInvite $hasPerms $onlyPerms $onlyBotPerms $checkUserPerms $modifyChannelPerms",
     "bot-guild-list":
       "$guildID $serverName $membersCount $serverIcon $botOwnerID $getServerInvite",
+    "canvas-builder":
+      "$canvasCreate $canvasRect $canvasCircle $canvasText $canvasImage $canvasAvatar $canvasProgressBar $canvasAttach",
     api: "$httpGet $httpPost $httpAddHeader $httpResult $httpStatus $jsonParse $json $textSplit",
   };
   const header =
@@ -342,6 +345,7 @@
       escaper: "Escaper",
       "permission-calculator": "Permissions",
       "bot-guild-list": "Guild List",
+      "canvas-builder": "Canvas Builder",
       "node-status": "Node Status",
       "guild-list": "Guild List",
       bdscript: "BDScript",
@@ -423,6 +427,7 @@
     ["Embed Builder", "/embed-builder", "Tool"],
     ["Send Embed Builder", "/send-embed-builder", "Tool"],
     ["CompV2 Builder", "/container-builder", "Tool"],
+    ["Canvas Builder", "/canvas-builder", "Tool"],
     ["Code Highlighter", "/highlighter", "Tool"],
     ["Code Indenter", "/indenter", "Tool"],
     ["Character Escaper", "/escaper", "Tool"],
