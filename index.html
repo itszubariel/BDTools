@@ -7,7 +7,7 @@
     <meta property="og:title" content="BDTools" />
     <meta
       property="og:description"
-      content="Welcome to the BDTools Suite a collection of browser-based utilities crafted for the Bot Designer for Discord community. No installs, no bots, just fast and efficient tools. "
+      content="BDTools is a free suite of browser-based utilities for the Bot Designer for Discord (BDFD) community: embed builder, code indenter, permission calculator and more. No installs, no bots."
     />
     <meta
       property="og:image"
@@ -19,7 +19,12 @@
     <meta name="theme-color" content="#673ab7" />
     <meta name="author" content="Zubariel" />
 
-    <link rel="icon" href="https://bdtools.xyz/images/bdtools_christmas.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="BDTools is a free suite of browser-based utilities for the Bot Designer for Discord (BDFD) community: embed builder, code indenter, permission calculator and more. No installs, no bots." />
+    <link rel="canonical" href="https://bdtools.xyz" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap"
@@ -992,6 +997,16 @@
         }
       }
     </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "BDTools",
+        "url": "https://bdtools.xyz/",
+        "description": "Browser-based utilities for the Bot Designer for Discord community.",
+        "publisher": { "@type": "Person", "name": "Zubariel", "url": "https://zubs.me" }
+      }
+    </script>
   </head>
 
   <body>
@@ -1057,12 +1072,12 @@
             <div class="core">
               <img src="/images/bdtools_christmas.png" alt="" />
             </div>
-            <p class="caption" id="coreText">8 tools in orbit</p>
+            <p class="caption" id="coreText">9 tools in orbit</p>
           </div>
         </div>
 
         <div class="stats">
-          <div><b data-count="8">8</b><span>Tools</span></div>
+          <div><b data-count="9">9</b><span>Tools</span></div>
           <div><b>&lt;/&gt;</b><span>Open source</span></div>
           <div><b data-count="23">23</b><span>Endpoints</span></div>
           <div><b data-count="4">4</b><span>Guides</span></div>
@@ -1130,10 +1145,25 @@
           </li>
           <li class="reveal">
             <a
+              href="/canvas-builder"
+              data-short="Canvas"
+              data-code="$canvasCreate[card;600;250;#23272A]&#10;$canvasAvatar[card;$authorID;32;61;128]&#10;$canvasAttach[card;card.png]"
+              ><small>04</small>
+              <div>
+                <h3>Canvas Builder</h3>
+                <p>
+                  Design BDFD canvas pictures like rank cards and copy the code.
+                </p>
+              </div>
+              <em>↗</em></a
+            >
+          </li>
+          <li class="reveal">
+            <a
               href="/highlighter"
               data-short="Highlighter"
               data-code="$nomention&#10;$title[Daily reward]&#10;$description[$username got 100 coins]"
-              ><small>04</small>
+              ><small>05</small>
               <div>
                 <h3>Code Highlighter</h3>
                 <p>
@@ -1149,7 +1179,7 @@
               href="/indenter"
               data-short="Indenter"
               data-code="$if[$message==ping]&#10;  Pong!&#10;$else&#10;  Unknown command&#10;$endif"
-              ><small>05</small>
+              ><small>06</small>
               <div>
                 <h3>Code Indenter</h3>
                 <p>
@@ -1165,7 +1195,7 @@
               href="/escaper"
               data-short="Escaper"
               data-code="Price: $5; [sale]&#10;↓&#10;Price: $$c[]5\; [sale\]"
-              ><small>06</small>
+              ><small>07</small>
               <div>
                 <h3>Character Escaper</h3>
                 <p>
@@ -1180,7 +1210,7 @@
               href="/permission-calculator"
               data-short="Permissions"
               data-code="View Channels    1024&#10;Send Messages    2048&#10;permissions=3072"
-              ><small>07</small>
+              ><small>08</small>
               <div>
                 <h3>Permission Calculator</h3>
                 <p>
@@ -1196,7 +1226,7 @@
               href="https://app.bdtools.xyz/bot-guild-list"
               data-short="Guild List"
               data-code="Every server your bot is in:&#10;member counts, icons,&#10;invite links, search and sort."
-              ><small>08</small>
+              ><small>09</small>
               <div>
                 <h3>Bot Guild List</h3>
                 <p>
@@ -1524,14 +1554,14 @@
           };
           const leave = () => {
             held = null;
-            $("coreText").textContent = "8 tools in orbit";
+            $("coreText").textContent = "9 tools in orbit";
           };
           a.addEventListener("pointerenter", enter);
           a.addEventListener("pointerleave", leave);
           a.addEventListener("focus", enter);
           a.addEventListener("blur", leave);
           orbit.append(a);
-          return { a, angle: (i / 8) * Math.PI * 2 };
+          return { a, angle: (i / links.length) * Math.PI * 2 };
         });
         let spin = 0;
         let previous = 0;
