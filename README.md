@@ -131,7 +131,7 @@ BDTools provides several guides to help you master Bot Designer for Discord.
 
 ## Credits
 
-Built and maintained by [Zubariel](https://linktree.zubs.me).
+Grown and maintained at [Zerogrove](https://zerogrove.com).
 ### Thanks to:
 - **Catearo**: Provided BDFD example codes for the /submit-server and /ticket-transcript endpoints.
 - **Luka**: Tested and reviewed early tools including the Escaper, Indenter, and Highlighter.
