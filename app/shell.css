@@ -222,8 +222,12 @@ html.light .sh-theme .sun {
   max-width: 300px;
   line-height: 1.6;
 }
-.sh-foot-gh {
+.sh-foot-gh,
+.sh-foot-play {
   color: var(--text);
+}
+.sh-foot-play {
+  margin-right: 18px;
 }
 .sh-foot-col {
   display: flex;

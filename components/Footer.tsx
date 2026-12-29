@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { docs, guides, tools } from "@/lib/data";
+import { docs, game, guides, tools } from "@/lib/data";
 
 const big = ["/", "/contact", "/docs", "/tos", "/privacy"];
 
@@ -39,6 +39,9 @@ export default function Footer() {
               BDTools
             </a>
             <p>Free tools, guides and an API for people building Discord bots with BDFD.</p>
+            <a className="sh-foot-play" href={game.href}>
+              Play {game.title}
+            </a>
             <a className="sh-foot-gh" href="https://github.com/itszubariel/BDTools" target="_blank" rel="noopener">
               GitHub ↗
             </a>

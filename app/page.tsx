@@ -8,7 +8,7 @@ import Scramble from "@/components/Scramble";
 import Loader from "@/components/Loader";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Head, Reveal } from "@/components/Reveal";
-import { docs, guides, people, tools } from "@/lib/data";
+import { docs, game, guides, people, tools } from "@/lib/data";
 import "./home.css";
 
 const stats: [number, string, string][] = [
@@ -72,6 +72,28 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="game">
+          <div className="wrap">
+            <Head title="Think you know BDFD?" sub="Prove it in our daily trivia game. Seven questions, new ones every day." />
+            <Reveal y={40}>
+              <div className="game">
+                <a className="game-art" href={game.href} tabIndex={-1} aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/bdfillion.png" alt="" width={1200} height={630} loading="lazy" />
+                </a>
+                <div className="game-text">
+                  <h3>{game.title}</h3>
+                  <p>{game.desc}</p>
+                  <div className="game-links">
+                    <a className="btn primary" href={game.href}>Play today’s run <i>→</i></a>
+                    <a className="btn" href="https://github.com/itszubariel/bdfillion">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 

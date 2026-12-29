@@ -118,6 +118,14 @@ BDTools provides several guides to help you master Bot Designer for Discord.
 
 ---
 
+## Games
+
+| Game | Description |
+|------|-------------|
+| [BDFillion](https://bdfillion.bdtools.xyz) | A daily trivia game about BDFD functions. The rarer your answer, the deeper your bot falls. [Source code](https://github.com/itszubariel/bdfillion) |
+
+---
+
 ## Development
 
 ```bash

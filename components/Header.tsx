@@ -1,12 +1,13 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { docs, guides, tools } from "@/lib/data";
+import { docs, game, guides, tools } from "@/lib/data";
 
 const pages: [string, string, string][] = [
   ...tools.map((t): [string, string, string] => [t.title, t.href, "Tool"]),
   ...docs.map(([s, n]): [string, string, string] => [n + " API", "/docs/" + s, "Docs"]),
   ...guides.map((g): [string, string, string] => [g.title + " guide", "https://guides.bdtools.xyz/" + g.slug + "/", "Guide"]),
+  [game.title, game.href, "Game"],
   ["Contact", "/contact", "Page"],
 ];
 
@@ -67,6 +68,7 @@ export default function Header() {
         <div className="sh-links" role="navigation" aria-label="Main">
           <a href={at("#tools")}>Tools</a>
           <a href={at("#guides")}>Guides</a>
+          <a href={at("#game")}>Game</a>
           <a href="/docs" aria-current={path.startsWith("/docs") ? "page" : undefined}>API Docs</a>
           <a href="/contact">Contact</a>
           <a href="https://github.com/itszubariel/BDTools">GitHub</a>
@@ -94,6 +96,7 @@ export default function Header() {
       <nav className="sh-menu" id="sh-menu" aria-label="Menu" onClick={() => setMenu(false)}>
         <a href={at("#tools")}>Tools</a>
         <a href={at("#guides")}>Guides</a>
+        <a href={at("#game")}>Game</a>
         <a href="/docs" aria-current={path.startsWith("/docs") ? "page" : undefined}>API Docs</a>
         <a href="/contact">Contact</a>
         <a href="https://github.com/itszubariel/BDTools">GitHub</a>
@@ -108,7 +111,7 @@ export default function Header() {
       >
         <input
           ref={input}
-          placeholder="Search tools, docs and guides…"
+          placeholder="Search tools, docs, guides…"
           autoComplete="off"
           value={q}
           onChange={(e) => {

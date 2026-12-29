@@ -12,6 +12,8 @@ export const tools: Tool[] = [
   { href: "https://app.bdtools.xyz/bot-guild-list", title: "Bot Guild List", tag: "Utility", viz: "guild", desc: "See every server your bot is in, with member counts and invites." },
 ];
 
+export const game = { href: "https://bdfillion.bdtools.xyz", title: "BDFillion", desc: "Name a BDFD function that fits the question. The rarer your answer, the deeper your bot falls." };
+
 export const guides = [
   { slug: "compv2", title: "Components V2", pages: 14, desc: "Containers, sections, buttons and select menus." },
   { slug: "http", title: "HTTP", pages: 10, desc: "Call APIs, handle responses and manage headers." },
