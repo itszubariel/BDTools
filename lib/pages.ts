@@ -4,9 +4,11 @@ import meta from "./pages.json";
 type Meta = {
   title: string;
   description: string | null;
-  ogImage: string | null;
   canonical: string | null;
 };
+
+export const accent = "#5865f2";
+export const logo = { url: "/images/bdtools_christmas.png", width: 1000, height: 1000, alt: "BDTools logo" };
 
 const pages = meta as Record<string, Meta>;
 
@@ -23,8 +25,9 @@ export function pageMetadata(key: string): Metadata {
       url: page.canonical ?? undefined,
       siteName: "BDTools",
       type: "website",
-      images: page.ogImage ? [page.ogImage] : undefined,
+      images: [logo],
     },
+    twitter: { card: "summary" },
     robots: key === "not-found" ? { index: false } : undefined,
   };
 }
