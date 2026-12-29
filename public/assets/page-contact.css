@@ -1,0 +1,231 @@
+
+      body {
+        font-family: "Geist", sans-serif;
+      }
+
+      .tog-track {
+        width: 40px;
+        height: 22px;
+        border-radius: 999px;
+        background: #e8e9f2;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.2s;
+        flex-shrink: 0;
+      }
+
+      .tog-track.on {
+        background: #5865f2;
+      }
+
+      .tog-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        transition: transform 0.2s;
+      }
+
+      .tog-track.on .tog-thumb {
+        transform: translateX(18px);
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 0.65rem 0.875rem;
+        background: #0f1117;
+        border: 1.5px solid #1e2130;
+        border-radius: 12px;
+        color: #f3f4f6;
+        font-size: 0.875rem;
+        font-family: "Geist", sans-serif;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+
+      .input-field:focus {
+        border-color: #5865f2;
+        outline: none;
+        box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.3);
+      }
+
+      .input-field::placeholder {
+        color: #374151;
+      }
+
+      select.input-field option {
+        background: #0f1117;
+      }
+
+      html.light body {
+        background: #f4f5fa !important;
+        color: #0f1117 !important;
+      }
+
+      html.light nav {
+        background: rgba(244, 245, 250, 0.92) !important;
+        border-color: #e2e4ef !important;
+      }
+
+      html.light .dark-surface {
+        background: #fff !important;
+        border-color: #e2e4ef !important;
+      }
+
+      html.light .dark-text {
+        color: #0f1117 !important;
+      }
+
+      html.light .dark-text-2 {
+        color: #4b5563 !important;
+      }
+
+      html.light .dark-text-3 {
+        color: #6b7280 !important;
+      }
+
+      html.light .input-field {
+        background: #fff;
+        border-color: #d1d5db;
+        color: #111827;
+      }
+
+      html.light .input-field::placeholder {
+        color: #9ca3af;
+      }
+
+      html.light select.input-field option {
+        background: #fff;
+      }
+
+      html.light footer {
+        background: #f4f5fa !important;
+        border-color: #e2e4ef !important;
+      }
+
+      html.light .lowerNav {
+        background: rgba(244, 245, 250, 0.92) !important;
+        border-color: #e2e4ef !important;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fu {
+        animation: fadeUp 0.3s ease both;
+      }
+
+      /* Scroll fade-in animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .scroll-fade {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .scroll-fade.visible {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      /* toast */
+      #toasts {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        pointer-events: none;
+      }
+
+      .toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 10px;
+
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #f0eff8;
+
+        position: relative;
+        overflow: hidden;
+
+        background:
+          radial-gradient(
+            120% 120% at 0% 0%,
+            rgba(88, 101, 242, 0.14),
+            transparent 65%
+          ),
+          #12141f;
+
+        border: 1px solid #1e2133;
+
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+        animation: tin 0.25s ease both;
+      }
+
+      /* success */
+      .toast.s {
+        border-left: 3px solid #22c55e;
+      }
+
+      /* error */
+      .toast.e {
+        border-left: 3px solid #ef4444;
+      }
+
+      .tbar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.3);
+        animation: tbar 4s linear forwards;
+      }
+
+      @keyframes tin {
+        from {
+          opacity: 0;
+          transform: translateX(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes tbar {
+        to {
+          width: 0;
+        }
+      }
+    
