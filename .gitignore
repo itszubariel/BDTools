@@ -8,3 +8,7 @@ archived/
 tools/html/dropped
 .vercel
 .env*
+.next/
+.next-test/
+next-env.d.ts
+*.tsbuildinfo
