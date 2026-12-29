@@ -17,7 +17,7 @@
 | [Code Highlighter](https://bdtools.xyz/highlighter) | Custom syntax highlighting for BDFD scripts. Supports 300+ functions with per-function color and style controls. |
 | [Code Indenter](https://bdtools.xyz/indenter) | Auto-format and indent messy BDFD scripts for readability. |
 | [Character Escaper](https://bdtools.xyz/escaper) | Escape BDFD special characters: `$`, `;`, `\`, `]`. |
-| [Permission Calculator](https://bdtools.xyz/permission-calc) | Calculate Discord permission bitfields for bot invites. |
+| [Permission Calculator](https://bdtools.xyz/permission-calculator) | Calculate Discord permission bitfields for bot invites. |
 | [Bot Guild List](https://app.bdtools.xyz/bot-guild-list) | API-authenticated dashboard to browse your bot's servers with member counts, icons, and invite links. |
 
 ---
@@ -118,12 +118,25 @@ BDTools provides several guides to help you master Bot Designer for Discord.
 
 ---
 
+## Development
+
+```bash
+npm install
+npm run dev        # next dev
+npm run build      # compiles tools/ts and docs/*.ts to public/dist, then next build
+```
+
+The landing page, tools, API docs, contact and legal pages are all React under `app/` (shared page pieces live in `components/page/`). The compiled tool and docs scripts load from `public/dist/` and drive the page by element id, so keep those ids intact. The contact form posts to `app/api/contact/route.ts` and needs `WEBHOOK_URL`.
+
+---
+
 ## Stack
 
-- **Frontend**: TypeScript (compiled to ES2020), Tailwind CSS, Geist font
+- **Frontend**: Next.js (App Router, React), Motion, Lenis, Tailwind CSS (CDN, tool pages), Geist font
+- **Tools**: TypeScript in `tools/ts` and `docs`, compiled to `public/dist` by `npm run build:tools`
 - **Backend**: Netlify Functions (TypeScript/Node.js), MongoDB
 - **Auth**: Discord OAuth2, JWT
-- **Deployment**: Netlify (continuous deployment from GitHub)
+- **Deployment**: Vercel (this site), Netlify (API and guides)
 - **Cron**: cron-job.org (triggers node status scraper every 2 minutes)
 - **Cache**: Upstash Redis (rate limiting + guild list caching)
 
