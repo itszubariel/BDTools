@@ -1,0 +1,122 @@
+{
+  "embed-builder": {
+    "title": "BDTools | Embed Builder",
+    "description": "Free Discord embed builder with live preview that generates Bot Designer for Discord (BDFD) code.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/embed-builder"
+  },
+  "send-embed-builder": {
+    "title": "BDTools | Send Embed Builder",
+    "description": "Free Discord embed builder that generates sendable embed code for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/send-embed-builder"
+  },
+  "container-builder": {
+    "title": "BDTools | CompV2 Builder",
+    "description": "Free visual builder for Discord Components V2 containers, with BDScript code output for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/container-builder"
+  },
+  "canvas-builder": {
+    "title": "BDTools | Canvas Builder",
+    "description": "Visual canvas builder for Bot Designer for Discord. Design images and export BDScript code.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/canvas-builder"
+  },
+  "highlighter": {
+    "title": "BDTools | Code Highlighter",
+    "description": "Free BDScript code highlighter for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/highlighter"
+  },
+  "indenter": {
+    "title": "BDTools | Code Indenter",
+    "description": "Free BDScript code indenter and formatter for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/indenter"
+  },
+  "escaper": {
+    "title": "BDTools | Character Escaper",
+    "description": "Free character escaper for Bot Designer for Discord: safely escape special characters in BDScript.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/escaper"
+  },
+  "permission-calculator": {
+    "title": "BDTools | Permission Calculator",
+    "description": "Free Discord permission calculator: pick permissions and get the integer value for your bot.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/permission-calculator"
+  },
+  "bot-guild-list": {
+    "title": "BDTools | Bot Guild List",
+    "description": "Free tool to view every server your Bot Designer for Discord bot is in, with member counts, icons and invite links.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/bot-guild-list"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Get in touch with the BDTools team for support, bug reports or feature requests.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/contact"
+  },
+  "privacy": {
+    "title": "Terms & Privacy",
+    "description": "BDTools terms of service and privacy policy.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/privacy"
+  },
+  "tos": {
+    "title": "Terms & Privacy",
+    "description": "BDTools terms of service and privacy policy.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/tos"
+  },
+  "not-found": {
+    "title": "404",
+    "description": null,
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": null
+  },
+  "docs": {
+    "title": "BDTools API Documentation",
+    "description": "Documentation for the BDTools API: BDScript endpoints, guild list, node status, ticket transcripts and more for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs"
+  },
+  "docs-node-status": {
+    "title": "Node Status | Docs",
+    "description": "BDTools API docs: check Bot Designer for Discord node status.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/node-status"
+  },
+  "docs-guild-list": {
+    "title": "Guild List | Docs",
+    "description": "BDTools API docs: fetch a Bot Designer for Discord bot's guild list.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/guild-list"
+  },
+  "docs-bdscript": {
+    "title": "BDScript | Docs",
+    "description": "BDTools API docs: using BDScript endpoints with Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/bdscript"
+  },
+  "docs-ticket-transcript": {
+    "title": "Ticket Transcript | Docs",
+    "description": "BDTools API docs: generate ticket transcripts for Bot Designer for Discord bots.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/ticket-transcript"
+  },
+  "docs-tools": {
+    "title": "Tools | Docs",
+    "description": "BDTools API docs: endpoints behind the BDTools browser tools.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/tools"
+  },
+  "docs-others": {
+    "title": "Other Endpoints | Docs",
+    "description": "BDTools API docs: other endpoints available for Bot Designer for Discord.",
+    "ogImage": "https://bdtools.xyz/images/bdtools_christmas.png",
+    "canonical": "https://bdtools.xyz/docs/others"
+  }
+}
