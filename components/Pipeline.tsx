@@ -38,7 +38,7 @@ function Panel({ i }: { i: number }) {
       </motion.div>
       <motion.div className="pp-msg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/bdtools_christmas.png" alt="" />
+        <img src="/images/bdtools_logo.png" alt="" />
         <div><strong>BDTools <span>BOT</span></strong><div className="pp-embed"><h5>Server rules</h5><p>Be kind.</p></div></div>
       </motion.div>
     </div>

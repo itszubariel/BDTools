@@ -49,14 +49,14 @@ export default function Stage({ onScene }: { onScene?: (i: number) => void }) {
     const alive: Alive = () => !dead;
     const sleep = (ms: number) => (still ? Promise.resolve() : new Promise<void>((r) => setTimeout(r, ms)));
     const logo = new Image();
-    logo.src = "/images/bdtools_christmas.png";
+    logo.src = "/images/bdtools_logo.png";
     const ctx: Ctx = { code: codeRef.current!, feed: feedRef.current!, composer: compRef.current!, logo, sleep, still };
     const sc = SCENES[scene];
 
     const bubble = (name: string, bot: boolean, inner?: HTMLElement) => {
       const m = el("div", { className: "msg" });
       const av = el("div", { className: "av" });
-      if (bot) av.append(el("img", { src: "/images/bdtools_christmas.png", alt: "" }));
+      if (bot) av.append(el("img", { src: "/images/bdtools_logo.png", alt: "" }));
       else {
         av.textContent = "Y";
         av.style.background = "#eb459e";

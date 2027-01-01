@@ -8,7 +8,7 @@ type Meta = {
 };
 
 export const accent = "#5865f2";
-export const logo = { url: "/images/bdtools_christmas.png", width: 1000, height: 1000, alt: "BDTools logo" };
+export const logo = { url: "/images/bdtools_logo.png", width: 500, height: 500, alt: "BDTools logo" };
 
 const pages = meta as Record<string, Meta>;
 

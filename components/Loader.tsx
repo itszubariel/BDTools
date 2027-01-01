@@ -32,7 +32,7 @@ export default function Loader() {
   return (
     <div className={"sh-loader" + (out ? " out" : "")} aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/bdtools_christmas.png" alt="" />
+      <img src="/images/bdtools_logo.png" alt="" />
       <p>Loading{".".repeat(dots)}</p>
     </div>
   );

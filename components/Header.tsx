@@ -62,7 +62,7 @@ export default function Header() {
       <div className="sh-wrap">
         <a className="sh-brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bdtools_christmas.png" alt="" />
+          <img src="/images/bdtools_logo.png" alt="" />
           BDTools
         </a>
         <div className="sh-links" role="navigation" aria-label="Main">

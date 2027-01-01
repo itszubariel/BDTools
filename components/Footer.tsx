@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="sh-foot-brand">
             <a className="sh-brand" href="/">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/bdtools_christmas.png" alt="" />
+              <img src="/images/bdtools_logo.png" alt="" />
               BDTools
             </a>
             <p>Free tools, guides and an API for people building Discord bots with BDFD.</p>
