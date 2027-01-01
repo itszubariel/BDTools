@@ -22,7 +22,7 @@ export default function ContainerBuilderPage() {
         <span id="tog" className="tog-track on" />
       </div>
       <div id="ldr">
-        <img src="https://bdtools.xyz/images/bdtools_christmas.png" alt="" />
+        <img src="https://bdtools.xyz/images/bdtools_logo.png" alt="" />
         <p id="ldrtxt">Loading</p>
       </div>
       <div id="toasts" />
